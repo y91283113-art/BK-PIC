@@ -11,7 +11,7 @@ class BookingController extends Controller
     // 📖 READ ALL
     public function index()
     {
-        return Booking::with(['siswa', 'guru'])->get();
+        return response()->json(Booking::with(['siswa', 'guru'])->get());
     }
 
     // ➕ CREATE BOOKING (oleh siswa)
@@ -25,17 +25,19 @@ class BookingController extends Controller
             'keluhan' => 'required'
         ]);
 
-        return Booking::create($data);
+        $booking = Booking::create($data);
+
+        return response()->json($booking, 201);
     }
 
     // 📖 DETAIL
-    public function show($id)
+    public function show(string $id)
     {
-        return Booking::with(['siswa', 'guru'])->findOrFail($id);
+        return response()->json(Booking::with(['siswa', 'guru'])->findOrFail($id));
     }
 
     // ✏️ UPDATE (ACC / TOLAK oleh guru)
-    public function update(Request $request, $id)
+    public function update(Request $request, string $id)
     {
         $booking = Booking::findOrFail($id);
 
@@ -45,7 +47,7 @@ class BookingController extends Controller
         if ($request->status == 'diterima') {
 
             // CEK biar gak double masuk
-            $sudahAda = Konseling::where('siswa_id', $booking->siswa_id)
+            $sudahAda = Konseling::query()->where('siswa_id', $booking->siswa_id)
                 ->where('tanggal', $booking->tanggal)
                 ->exists();
 
@@ -59,13 +61,17 @@ class BookingController extends Controller
             }
         }
 
-        return $booking;
+        return response()->json($booking);
     }
 
     // ❌ DELETE
-    public function destroy($id)
+    public function destroy(string $id)
     {
-        return Booking::destroy($id);
+        Booking::destroy($id);
+
+        return response()->json([
+            'message' => 'Booking berhasil dihapus'
+        ]);
     }
 
     // ==========================================
@@ -87,7 +93,7 @@ class BookingController extends Controller
             'absen' => 'nullable|numeric'
         ]);
 
-        $siswa = \App\Models\Siswa::where('user_id', \Illuminate\Support\Facades\Auth::id())->first();
+        $siswa = \App\Models\Siswa::query()->where('user_id', \Illuminate\Support\Facades\Auth::id())->first();
         
         if(!$siswa) {
             return back()->withErrors(['message' => 'Akun Siswa tidak ditemukan di database.']);

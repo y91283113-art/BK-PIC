@@ -14,6 +14,7 @@ class Siswa extends Model
         'nama',
         'nis',
         'kelas',
+        'jurusan',
         'absen'
     ];
 

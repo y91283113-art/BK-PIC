@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
+use App\Models\Siswa;
 
 class AuthController extends Controller
 {
@@ -24,7 +27,7 @@ class AuthController extends Controller
 
         // Cek jika input adalah numeric (asumsi NIS)
         if (is_numeric($login_id)) {
-            $siswa = \App\Models\Siswa::where('nis', $login_id)->first();
+            $siswa = \App\Models\Siswa::query()->where('nis', $login_id)->first();
             if ($siswa && $siswa->user) {
                 if (Auth::attempt(['email' => $siswa->user->email, 'password' => $password])) {
                     $request->session()->regenerate();
@@ -41,7 +44,7 @@ class AuthController extends Controller
 
         return back()->withErrors([
             'login_id' => 'Kombinasi Email/NIS dan Password salah.',
-        ])->onlyInput('login_id');
+        ])->withInput($request->only('login_id'));
     }
 
     public function logout(Request $request)
@@ -50,6 +53,39 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect()->route('login');
+    }
+
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
+
+    public function register(Request $request)
+    {
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'nis' => 'required|numeric|unique:siswas,nis',
+            'kelas' => 'required|string|max:50',
+            'jurusan' => 'nullable|string|max:50',
+            'password' => 'required|string|min:6|confirmed'
+        ]);
+
+        $user = User::create([
+            'name' => $request->nama,
+            'email' => $request->nis,
+            'password' => Hash::make($request->password),
+            'role' => 'siswa'
+        ]);
+
+        Siswa::create([
+            'user_id' => $user->id,
+            'nama' => $request->nama,
+            'nis' => $request->nis,
+            'kelas' => $request->kelas,
+            'jurusan' => $request->jurusan ?? '',
+        ]);
+
+        return redirect()->route('login')->with('success', 'Pendaftaran berhasil! Silakan login menggunakan NIS dan password Anda.');
     }
 }

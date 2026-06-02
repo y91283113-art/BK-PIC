@@ -1,0 +1,882 @@
+{
+	"info": {
+		"name": "BK-PIC API",
+		"description": "Collection API untuk Sistem Bimbingan Konseling Digital (BK-PIC). Berisi CRUD lengkap untuk Siswa, Guru, Booking, dan Konseling.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api",
+			"type": "string"
+		},
+		{
+			"key": "web_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Test",
+			"item": [
+				{
+					"name": "Test API Connection",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"test"
+							]
+						},
+						"description": "Mengecek apakah API BK-PIC berjalan dengan benar."
+					}
+				}
+			],
+			"description": "Folder untuk test koneksi API"
+		},
+		{
+			"name": "Siswa",
+			"item": [
+				{
+					"name": "GET All Siswa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/siswa",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"siswa"
+							]
+						},
+						"description": "Menampilkan semua data siswa yang terdaftar."
+					}
+				},
+				{
+					"name": "POST Create Siswa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_id\": 1,\n    \"nama\": \"Budi Santoso\",\n    \"nis\": \"12345\",\n    \"kelas\": \"XII RPL 1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/bk/siswa",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"siswa"
+							]
+						},
+						"description": "Menambahkan data siswa baru. Field wajib: user_id, nama, nis, kelas."
+					}
+				},
+				{
+					"name": "GET Detail Siswa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/siswa/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"siswa",
+								"1"
+							]
+						},
+						"description": "Menampilkan detail data siswa berdasarkan ID."
+					}
+				},
+				{
+					"name": "PUT Update Siswa",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"kelas\": \"XII RPL 2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/bk/siswa/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"siswa",
+								"1"
+							]
+						},
+						"description": "Mengupdate data siswa berdasarkan ID. Kirim field yang ingin diubah saja."
+					}
+				},
+				{
+					"name": "DELETE Siswa",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/siswa/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"siswa",
+								"1"
+							]
+						},
+						"description": "Menghapus data siswa berdasarkan ID."
+					}
+				}
+			],
+			"description": "CRUD lengkap untuk data Siswa"
+		},
+		{
+			"name": "Guru",
+			"item": [
+				{
+					"name": "GET All Guru",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/guru",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"guru"
+							]
+						},
+						"description": "Menampilkan semua data guru BK."
+					}
+				},
+				{
+					"name": "POST Create Guru",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_id\": 2,\n    \"nama\": \"Ibu Sarah, S.Pd\",\n    \"nip\": \"198501012010012001\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/bk/guru",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"guru"
+							]
+						},
+						"description": "Menambahkan data guru BK baru. Field wajib: user_id, nama, nip."
+					}
+				},
+				{
+					"name": "GET Detail Guru",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/guru/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"guru",
+								"1"
+							]
+						},
+						"description": "Menampilkan detail data guru berdasarkan ID."
+					}
+				},
+				{
+					"name": "PUT Update Guru",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama\": \"Ibu Sarah, M.Pd\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/bk/guru/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"guru",
+								"1"
+							]
+						},
+						"description": "Mengupdate data guru berdasarkan ID."
+					}
+				},
+				{
+					"name": "DELETE Guru",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/guru/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"guru",
+								"1"
+							]
+						},
+						"description": "Menghapus data guru berdasarkan ID."
+					}
+				}
+			],
+			"description": "CRUD lengkap untuk data Guru BK"
+		},
+		{
+			"name": "Booking",
+			"item": [
+				{
+					"name": "GET All Booking",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/booking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"booking"
+							]
+						},
+						"description": "Menampilkan semua data booking konseling beserta relasi siswa dan guru."
+					}
+				},
+				{
+					"name": "POST Create Booking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"siswa_id\": 1,\n    \"guru_id\": 1,\n    \"tanggal\": \"2026-04-28\",\n    \"jam\": \"10:00\",\n    \"keluhan\": \"Saya merasa kesulitan belajar dan butuh bimbingan\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/bk/booking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"booking"
+							]
+						},
+						"description": "Siswa membuat booking konseling baru. Field wajib: siswa_id, guru_id, tanggal, jam, keluhan."
+					}
+				},
+				{
+					"name": "GET Detail Booking",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/booking/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"booking",
+								"1"
+							]
+						},
+						"description": "Menampilkan detail booking beserta data siswa dan guru."
+					}
+				},
+				{
+					"name": "PUT ACC Booking (Diterima)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"diterima\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/bk/booking/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"booking",
+								"1"
+							]
+						},
+						"description": "Guru/Admin menerima booking. Ketika status = 'diterima', sistem otomatis membuat record Konseling baru."
+					}
+				},
+				{
+					"name": "PUT Tolak Booking (Ditolak)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"ditolak\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/bk/booking/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"booking",
+								"1"
+							]
+						},
+						"description": "Guru/Admin menolak booking konseling."
+					}
+				},
+				{
+					"name": "DELETE Booking",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/booking/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"booking",
+								"1"
+							]
+						},
+						"description": "Menghapus data booking."
+					}
+				}
+			],
+			"description": "CRUD Booking Konseling. Termasuk fitur ACC/Tolak yang otomatis membuat record Konseling."
+		},
+		{
+			"name": "Konseling",
+			"item": [
+				{
+					"name": "GET All Konseling",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/konseling",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"konseling"
+							]
+						},
+						"description": "Menampilkan semua data sesi konseling beserta relasi siswa dan guru."
+					}
+				},
+				{
+					"name": "POST Create Konseling",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"siswa_id\": 1,\n    \"guru_id\": 1,\n    \"keluhan\": \"Masalah pergaulan di sekolah\",\n    \"solusi\": \"Diberikan konseling individu\",\n    \"tanggal\": \"2026-04-28\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/bk/konseling",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"konseling"
+							]
+						},
+						"description": "Membuat record konseling baru secara manual. Field wajib: siswa_id, guru_id, keluhan, tanggal. Field opsional: solusi."
+					}
+				},
+				{
+					"name": "GET Detail Konseling",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/konseling/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"konseling",
+								"1"
+							]
+						},
+						"description": "Menampilkan detail konseling beserta data siswa dan guru."
+					}
+				},
+				{
+					"name": "PUT Update Konseling",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"solusi\": \"Siswa diberikan konseling individu dan akan di-follow up minggu depan\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/bk/konseling/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"konseling",
+								"1"
+							]
+						},
+						"description": "Mengupdate data konseling, biasanya untuk menambahkan solusi setelah sesi konseling selesai."
+					}
+				},
+				{
+					"name": "DELETE Konseling",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bk/konseling/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bk",
+								"konseling",
+								"1"
+							]
+						},
+						"description": "Menghapus data konseling."
+					}
+				}
+			],
+			"description": "CRUD untuk data Konseling/Sesi BK"
+		},
+		{
+			"name": "Web & Autentikasi",
+			"description": "Endpoint untuk Web App (menggunakan Session & CSRF Token, hasil bisa berupa HTML/Redirect).",
+			"item": [
+				{
+					"name": "POST Login Web",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "login_id",
+									"value": "admin@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "password",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{web_url}}/login",
+							"host": [
+								"{{web_url}}"
+							],
+							"path": [
+								"login"
+							]
+						},
+						"description": "Login session. login_id = Email atau NIS."
+					}
+				},
+				{
+					"name": "POST Logout Web",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{web_url}}/logout",
+							"host": [
+								"{{web_url}}"
+							],
+							"path": [
+								"logout"
+							]
+						},
+						"description": "Logout dari web session."
+					}
+				},
+				{
+					"name": "GET Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{web_url}}/dashboard",
+							"host": [
+								"{{web_url}}"
+							],
+							"path": [
+								"dashboard"
+							]
+						},
+						"description": "Membuka halaman Dashboard. (Butuh Session Cookie)."
+					}
+				},
+				{
+					"name": "POST Booking via Web",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "guru_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "tanggal",
+									"value": "2026-04-30",
+									"type": "text"
+								},
+								{
+									"key": "jam",
+									"value": "10:00",
+									"type": "text"
+								},
+								{
+									"key": "keluhan",
+									"value": "Saya merasa stres",
+									"type": "text"
+								},
+								{
+									"key": "absen",
+									"value": "12",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{web_url}}/booking/store",
+							"host": [
+								"{{web_url}}"
+							],
+							"path": [
+								"booking",
+								"store"
+							]
+						},
+						"description": "Siswa mengajukan booking via web form (Bukan API JSON)."
+					}
+				},
+				{
+					"name": "GET Chat Room Web",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{web_url}}/chat/1",
+							"host": [
+								"{{web_url}}"
+							],
+							"path": [
+								"chat",
+								"1"
+							]
+						},
+						"description": "Membuka halaman chat untuk Booking ID tertentu."
+					}
+				},
+				{
+					"name": "POST Kirim Pesan Chat Web",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "pesan",
+									"value": "Halo bu/pak, apakah saya bisa konsultasi sekarang?",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{web_url}}/chat/1",
+							"host": [
+								"{{web_url}}"
+							],
+							"path": [
+								"chat",
+								"1"
+							]
+						},
+						"description": "Mengirim form pesan chat. Parameter URL = {booking_id}."
+					}
+				}
+			]
+		}
+	]
+}

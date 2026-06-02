@@ -10,7 +10,7 @@ class SiswaController extends Controller
     // 📖 READ ALL
     public function index()
     {
-        return Siswa::all();
+        return response()->json(Siswa::with('user')->get());
     }
 
     // ➕ CREATE
@@ -23,28 +23,35 @@ class SiswaController extends Controller
             'kelas' => 'required'
         ]);
 
-        return Siswa::create($data);
+        $siswa = Siswa::create($data);
+
+        return response()->json($siswa, 201);
     }
 
     // 📖 READ DETAIL
-    public function show($id)
+    public function show(string $id)
     {
-        return Siswa::findOrFail($id);
+        $siswa = Siswa::with('user')->findOrFail($id);
+        return response()->json($siswa);
     }
 
     // ✏️ UPDATE
-    public function update(Request $request, $id)
+    public function update(Request $request, string $id)
     {
         $siswa = Siswa::findOrFail($id);
 
         $siswa->update($request->all());
 
-        return $siswa;
+        return response()->json($siswa);
     }
 
     // ❌ DELETE
-    public function destroy($id)
+    public function destroy(string $id)
     {
-        return Siswa::destroy($id);
+        Siswa::destroy($id);
+
+        return response()->json([
+            'message' => 'Data siswa berhasil dihapus'
+        ]);
     }
 }

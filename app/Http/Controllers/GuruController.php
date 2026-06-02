@@ -10,7 +10,7 @@ class GuruController extends Controller
     // 📖 READ ALL
     public function index()
     {
-        return Guru::all();
+        return response()->json(Guru::with('user')->get());
     }
 
     // ➕ CREATE
@@ -22,28 +22,35 @@ class GuruController extends Controller
             'nip' => 'required|unique:gurus'
         ]);
 
-        return Guru::create($data);
+        $guru = Guru::create($data);
+
+        return response()->json($guru, 201);
     }
 
     // 📖 DETAIL
-    public function show($id)
+    public function show(string $id)
     {
-        return Guru::findOrFail($id);
+        $guru = Guru::with('user')->findOrFail($id);
+        return response()->json($guru);
     }
 
     // ✏️ UPDATE
-    public function update(Request $request, $id)
+    public function update(Request $request, string $id)
     {
         $guru = Guru::findOrFail($id);
 
         $guru->update($request->all());
 
-        return $guru;
+        return response()->json($guru);
     }
 
     // ❌ DELETE
-    public function destroy($id)
+    public function destroy(string $id)
     {
-        return Guru::destroy($id);
+        Guru::destroy($id);
+
+        return response()->json([
+            'message' => 'Data guru berhasil dihapus'
+        ]);
     }
 }

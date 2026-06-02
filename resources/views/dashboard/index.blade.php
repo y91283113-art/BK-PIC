@@ -71,7 +71,11 @@
                             </td>
                             <td style="padding: 10px 0;">
                                 @if($book->status == 'diterima' || Auth::user()->role == 'admin')
-                                    <a href="{{ route('chat.show', $book->id) }}" class="btn btn-primary" style="padding: 0.4rem 1rem; border-radius: 0.5rem; text-decoration: none; font-size: 0.9rem;">Masuk Chat</a>
+                                    @if(Auth::user()->role == 'siswa')
+                                        <a href="{{ route('chat.show', $book->id) }}" class="btn btn-primary" style="padding: 0.4rem 1rem; border-radius: 0.5rem; text-decoration: none; font-size: 0.9rem;">📱 Lihat No. WA</a>
+                                    @else
+                                        <a href="{{ route('chat.show', $book->id) }}" class="btn btn-primary" style="padding: 0.4rem 1rem; border-radius: 0.5rem; text-decoration: none; font-size: 0.9rem;">📱 Kirim No. WA</a>
+                                    @endif
                                 @endif
                                 
                                 @if((Auth::user()->role == 'guru' || Auth::user()->role == 'admin') && $book->status == 'pending')

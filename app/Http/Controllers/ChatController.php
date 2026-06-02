@@ -3,15 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
-use App\Models\Chat;
+use App\Models\Guru;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ChatController extends Controller
 {
-    public function show($booking_id)
+    public function show(string $booking_id)
     {
-        $booking = Booking::with('siswa.user', 'guru.user', 'chats.pengirim')->findOrFail($booking_id);
+        $booking = Booking::with('siswa.user', 'guru.user')->findOrFail($booking_id);
         
         // Authorization: Ensure only the involved siswa, guru, or admin can access
         $user = Auth::user();
@@ -36,20 +36,25 @@ class ChatController extends Controller
         return view('chat.index', compact('booking'));
     }
 
-    public function store(Request $request, $booking_id)
+    public function updateWa(Request $request, string $booking_id)
     {
         $request->validate([
-            'isi_pesan' => 'required|string'
+            'no_hp' => 'required|string|max:20'
         ]);
 
         $booking = Booking::findOrFail($booking_id);
-        
-        Chat::create([
-            'booking_id' => $booking->id,
-            'pengirim_id' => Auth::id(),
-            'isi_pesan' => $request->isi_pesan,
-        ]);
+        $user = Auth::user();
 
-        return back();
+        // Hanya guru pemilik booking atau admin yang bisa update
+        if ($user->role === 'guru' && $user->guru) {
+            $user->guru->update(['no_hp' => $request->no_hp]);
+        } elseif ($user->role === 'admin') {
+            $guru = Guru::find($booking->guru_id);
+            if ($guru) {
+                $guru->update(['no_hp' => $request->no_hp]);
+            }
+        }
+
+        return back()->with('success', 'Nomor WhatsApp berhasil disimpan! Siswa sekarang dapat melihat nomor WA Anda.');
     }
 }

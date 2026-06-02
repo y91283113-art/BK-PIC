@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Guru;
+use App\Models\Konseling;
 use Illuminate\Http\Request;
 
 class KonselingController extends Controller
@@ -10,52 +10,55 @@ class KonselingController extends Controller
     // 📖 READ ALL
     public function index()
     {
-        return response()->json(Guru::all());
+        return response()->json(Konseling::with(['siswa', 'guru'])->get());
     }
 
     // ➕ CREATE
     public function store(Request $request)
     {
         $data = $request->validate([
-            'user_id' => 'required',
-            'nama' => 'required',
-            'nip' => 'required|unique:gurus'
+            'siswa_id' => 'required',
+            'guru_id' => 'required',
+            'keluhan' => 'required',
+            'solusi' => 'nullable',
+            'tanggal' => 'required|date'
         ]);
 
-        $guru = Guru::create($data);
+        $konseling = Konseling::create($data);
 
-        return response()->json($guru, 201);
+        return response()->json($konseling, 201);
     }
 
     // 📖 DETAIL
-    public function show($id)
+    public function show(string $id)
     {
-        $guru = Guru::findOrFail($id);
-        return response()->json($guru);
+        $konseling = Konseling::with(['siswa', 'guru'])->findOrFail($id);
+        return response()->json($konseling);
     }
 
     // ✏️ UPDATE
-    public function update(Request $request, $id)
+    public function update(Request $request, string $id)
     {
-        $guru = Guru::findOrFail($id);
+        $konseling = Konseling::findOrFail($id);
 
         $data = $request->validate([
-            'nama' => 'sometimes|required',
-            'nip' => 'sometimes|required|unique:gurus,nip,' . $id
+            'keluhan' => 'sometimes|required',
+            'solusi' => 'nullable',
+            'tanggal' => 'sometimes|required|date'
         ]);
 
-        $guru->update($data);
+        $konseling->update($data);
 
-        return response()->json($guru);
+        return response()->json($konseling);
     }
 
     // ❌ DELETE
-    public function destroy($id)
+    public function destroy(string $id)
     {
-        Guru::destroy($id);
+        Konseling::destroy($id);
 
         return response()->json([
-            'message' => 'Data guru berhasil dihapus'
+            'message' => 'Data konseling berhasil dihapus'
         ]);
     }
 }

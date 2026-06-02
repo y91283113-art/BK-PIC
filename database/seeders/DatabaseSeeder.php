@@ -15,11 +15,37 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Seeder User Siswa
+        $siswaUser = User::create([
+            'name' => 'Siswa Test',
+            'email' => 'siswa@gmail.com',
+            'password' => \Illuminate\Support\Facades\Hash::make('password'),
+            'role' => 'siswa',
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Seeder Detail Siswa
+        \App\Models\Siswa::create([
+            'user_id' => $siswaUser->id,
+            'nama' => 'Siswa Test',
+            'nis' => '12345',
+            'kelas' => 'XII RPL 1',
+            'absen' => '01',
+        ]);
+
+        // Seeder User Guru
+        $guruUser = User::create([
+            'name' => 'Guru Test',
+            'email' => 'guru@gmail.com',
+            'password' => \Illuminate\Support\Facades\Hash::make('password'),
+            'role' => 'guru',
+        ]);
+
+        // Seeder Detail Guru
+        \App\Models\Guru::create([
+            'user_id' => $guruUser->id,
+            'nama' => 'Guru Test',
+            'nip' => '67890',
+            'no_hp' => '081234567890',
         ]);
     }
 }
